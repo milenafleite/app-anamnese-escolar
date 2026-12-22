@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Anamnese — {{ anamnese.aluno.nome }}{% endblock %}
+{% block page_title %}📋 Visualizar Anamnese{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>📋 Anamnese — {{ anamnese.aluno.nome }}</h1>
+    <p style="color:var(--texto-sub);font-size:13px">
+      Data: {{ anamnese.data_preenchimento }} &nbsp;|&nbsp;
+      Preenchido por: {{ anamnese.preenchido_por or '—' }} &nbsp;|&nbsp;
+      Turma: {{ anamnese.aluno.turma.nome }}
+    </p>
+  </div>
+  <div style="display:flex;gap:8px">
+    <a href="{{ url_for('alunos.perfil', aluno_id=anamnese.aluno_id) }}" class="btn btn-secondary">← Voltar</a>
+    <a href="{{ url_for('exportar.pdf', aluno_id=anamnese.aluno_id) }}" class="btn btn-primary">📄 Exportar PDF</a>
+  </div>
+</div>
+
+{% for secao, respostas in secoes.items() %}
+<div style="margin-bottom:20px">
+  <div class="secao-titulo">▸ {{ secao }}</div>
+  {% for r in respostas %}
+  <div class="pergunta-bloco">
+    <label>{{ r.pergunta }}</label>
+    <p style="margin-top:4px;color:{{ 'var(--texto)' if r.resposta else 'var(--texto-sub)' }}">
+      {{ r.resposta or '— Não respondido —' }}
+    </p>
+  </div>
+  {% endfor %}
+</div>
+{% endfor %}
+
+{% if anamnese.observacoes_gerais %}
+<div class="form-card">
+  <h3 style="color:var(--verde);margin-bottom:8px">Observações Gerais</h3>
+  <p>{{ anamnese.observacoes_gerais }}</p>
+</div>
+{% endif %}
+{% endblock %}

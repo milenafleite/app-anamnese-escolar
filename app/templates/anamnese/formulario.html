@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Anamnese — {{ aluno.nome }}{% endblock %}
+{% block page_title %}📋 Anamnese{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>📋 Anamnese — {{ aluno.nome }}</h1>
+    <p style="color:var(--texto-sub);font-size:13px">Turma: {{ aluno.turma.nome }}</p>
+  </div>
+  <a href="{{ url_for('alunos.perfil', aluno_id=aluno.id) }}" class="btn btn-secondary">← Voltar</a>
+</div>
+
+<form method="POST" style="max-width:860px">
+  <div class="form-card" style="max-width:100%;margin-bottom:16px">
+    <div class="form-group">
+      <label>Preenchido por</label>
+      <input type="text" name="preenchido_por"
+             value="{{ current_user.nome }}" placeholder="Nome do profissional">
+    </div>
+  </div>
+
+  {% for secao in template.secoes %}
+  <div style="margin-bottom:20px">
+    <div class="secao-titulo">▸ {{ secao.titulo }}</div>
+    {% for pergunta in secao.perguntas %}
+    <div class="pergunta-bloco">
+      <label>{{ pergunta }}</label>
+      <textarea name="resp_{{ secao.titulo }}_{{ pergunta }}"
+                rows="2" placeholder="Resposta…"></textarea>
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+
+  <div class="form-card" style="max-width:100%;margin-bottom:20px">
+    <div class="form-group">
+      <label>Observações gerais</label>
+      <textarea name="observacoes_gerais" rows="4"
+                placeholder="Observações adicionais…"></textarea>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px">
+    <button type="submit" class="btn btn-primary">💾 Salvar Anamnese</button>
+    <a href="{{ url_for('alunos.perfil', aluno_id=aluno.id) }}" class="btn btn-secondary">Cancelar</a>
+  </div>
+</form>
+{% endblock %}
