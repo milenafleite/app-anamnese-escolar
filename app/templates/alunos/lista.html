@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Alunos{% endblock %}
+{% block page_title %}👤 Alunos{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>👤 Alunos</h1>
+  <a href="{{ url_for('alunos.novo') }}" class="btn btn-primary">+ Novo Aluno</a>
+</div>
+
+<!-- Filtros -->
+<form method="GET" style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+  <select name="turma_id" onchange="this.form.submit()" style="padding:8px 12px;border:1.5px solid var(--cinza-borda);border-radius:6px;font-size:13px">
+    <option value="">Todas as turmas</option>
+    {% for t in turmas %}
+      <option value="{{ t.id }}" {% if turma_id == t.id %}selected{% endif %}>{{ t.nome }}</option>
+    {% endfor %}
+  </select>
+  <input name="q" value="{{ busca }}" placeholder="Buscar por nome…"
+         style="padding:8px 12px;border:1.5px solid var(--cinza-borda);border-radius:6px;font-size:13px;width:220px">
+  <button type="submit" class="btn btn-secondary">🔍 Buscar</button>
+  {% if busca or turma_id %}
+    <a href="{{ url_for('alunos.lista') }}" class="btn btn-secondary">✕ Limpar</a>
+  {% endif %}
+</form>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Nome</th><th>Turma</th><th>Responsável</th><th>Telefone</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+      {% for a in alunos %}
+      <tr>
+        <td><a href="{{ url_for('alunos.perfil', aluno_id=a.id) }}"><b>{{ a.nome }}</b></a></td>
+        <td>{{ a.turma.nome }}</td>
+        <td>{{ a.responsavel_nome or '—' }}</td>
+        <td>{{ a.responsavel_telefone or '—' }}</td>
+        <td style="display:flex;gap:6px">
+          <a href="{{ url_for('alunos.perfil',  aluno_id=a.id) }}" class="btn btn-sm btn-secondary">👁 Perfil</a>
+          <a href="{{ url_for('alunos.editar',  aluno_id=a.id) }}" class="btn btn-sm btn-secondary">✏️</a>
+          <a href="{{ url_for('anamnese.novo',  aluno_id=a.id) }}" class="btn btn-sm btn-primary">📋 Anamnese</a>
+          <a href="{{ url_for('atendimento.novo', aluno_id=a.id) }}" class="btn btn-sm btn-success">📝</a>
+          <a href="{{ url_for('exportar.escolher', aluno_id=a.id) }}" class="btn btn-sm btn-secondary">📤</a>
+          {% if current_user.is_coordenacao %}
+          <form method="POST" action="{{ url_for('alunos.excluir', aluno_id=a.id) }}"
+                style="display:inline"
+                onsubmit="return confirm('Excluir o cadastro de ' + '{{ a.nome }}' + '?')">
+            <button type="submit" class="btn btn-sm btn-danger">🗑️</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" style="text-align:center;padding:32px;color:var(--texto-sub)">
+        Nenhum aluno encontrado.
+        <a href="{{ url_for('alunos.novo') }}">Cadastrar novo aluno →</a>
+      </td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

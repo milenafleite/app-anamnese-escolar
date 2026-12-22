@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}{{ aluno.nome }}{% endblock %}
+{% block page_title %}👤 Perfil do Aluno{% endblock %}
+
+{% block content %}
+<div class="perfil-header">
+  <div>
+    <h2>{{ aluno.nome }}</h2>
+    <small>{{ aluno.turma.nome }} &nbsp;|&nbsp; Resp: {{ aluno.responsavel_nome or '—' }} &nbsp;|&nbsp; Tel: {{ aluno.responsavel_telefone or '—' }}</small>
+  </div>
+  <div style="display:flex;gap:8px">
+    <a href="{{ url_for('alunos.editar', aluno_id=aluno.id) }}" class="btn btn-secondary btn-sm">✏️ Editar</a>
+    <a href="{{ url_for('anamnese.novo',    aluno_id=aluno.id) }}" class="btn btn-primary  btn-sm">📋 Nova Anamnese</a>
+    <a href="{{ url_for('atendimento.novo', aluno_id=aluno.id) }}" class="btn btn-success  btn-sm">📝 Novo Atendimento</a>
+    <a href="{{ url_for('agenda.novo') }}?aluno_id={{ aluno.id }}" class="btn btn-secondary btn-sm">📅 Agendar</a>
+    <a href="{{ url_for('exportar.escolher', aluno_id=aluno.id) }}" class="btn btn-secondary btn-sm">📤 Exportar</a>
+    {% if current_user.is_coordenacao %}
+    <form method="POST" action="{{ url_for('alunos.excluir', aluno_id=aluno.id) }}"
+          style="display:inline"
+          onsubmit="return confirm('Excluir o cadastro de {{ aluno.nome }}? Esta ação não pode ser desfeita.')">
+      <button type="submit" class="btn btn-danger btn-sm">🗑️ Excluir Aluno</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Anamneses -->
+<h3 style="color:var(--verde);margin-bottom:10px">📋 Anamneses ({{ anamneses|length }})</h3>
+{% if anamneses %}
+<div class="table-wrap" style="margin-bottom:24px">
+  <table>
+    <thead><tr><th>Data</th><th>Preenchido por</th><th>Observações</th><th>Ações</th></tr></thead>
+    <tbody>
+      {% for a in anamneses %}
+      <tr>
+        <td>{{ a.data_preenchimento }}</td>
+        <td>{{ a.preenchido_por or '—' }}</td>
+        <td>{{ (a.observacoes_gerais or '')[:60] }}{% if (a.observacoes_gerais or '')|length > 60 %}…{% endif %}</td>
+        <td style="display:flex;gap:6px">
+          <a href="{{ url_for('anamnese.ver', anamnese_id=a.id) }}" class="btn btn-sm btn-secondary">👁 Ver</a>
+          {% if current_user.is_coordenacao %}
+          <form method="POST" action="{{ url_for('anamnese.excluir', anamnese_id=a.id) }}"
+                onsubmit="return confirm('Excluir esta anamnese?')">
+            <button type="submit" class="btn btn-sm btn-danger">🗑️</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div style="color:var(--texto-sub);margin-bottom:24px;font-size:13px">
+  Nenhuma anamnese registrada. <a href="{{ url_for('anamnese.novo', aluno_id=aluno.id) }}">Criar agora →</a>
+</div>
+{% endif %}
+
+<!-- Atendimentos -->
+<h3 style="color:var(--verde);margin-bottom:10px">📝 Atendimentos ({{ atendimentos|length }})</h3>
+{% if atendimentos %}
+<div class="table-wrap" style="margin-bottom:24px">
+  <table>
+    <thead><tr><th>Data</th><th>Tipo</th><th>Profissional</th><th>Anotações</th><th>Ações</th></tr></thead>
+    <tbody>
+      {% for at in atendimentos %}
+      <tr {% if at.realizado == False %}style="background:#FFF3F3"{% endif %}>
+        <td>
+          {% if at.realizado == False %}
+            <span style="color:#C62828;font-weight:700">{{ at.data_atendimento }} ⚠️</span>
+          {% else %}
+            {{ at.data_atendimento }}
+          {% endif %}
+        </td>
+        <td>{{ at.tipo }}</td>
+        <td>{{ at.profissional or '—' }}</td>
+        <td>
+          {% if at.realizado == False %}
+            <span class="badge" style="background:#FFCDD2;color:#C62828;border-radius:12px;padding:2px 10px;font-size:11px;font-weight:700">Não Realizado — Reagendar</span>
+          {% else %}
+            {{ (at.anotacoes or '')[:70] }}{% if (at.anotacoes or '')|length > 70 %}…{% endif %}
+          {% endif %}
+        </td>
+        <td style="display:flex;gap:4px;flex-wrap:wrap">
+          <a href="{{ url_for('atendimento.editar', at_id=at.id) }}" class="btn btn-sm btn-secondary">✏️</a>
+          <a href="{{ url_for('exportar.atendimento_pdf', at_id=at.id) }}" class="btn btn-sm btn-secondary" title="Exportar PDF">📄</a>
+          <a href="{{ url_for('exportar.atendimento_docx', at_id=at.id) }}" class="btn btn-sm btn-secondary" title="Exportar Word">📝</a>
+          {% if current_user.is_coordenacao or at.usuario_id == current_user.id %}
+          <form method="POST" action="{{ url_for('atendimento.excluir', at_id=at.id) }}"
+                onsubmit="return confirm('Excluir este atendimento?')">
+            <button type="submit" class="btn btn-sm btn-danger">🗑️</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div style="color:var(--texto-sub);margin-bottom:24px;font-size:13px">
+  Nenhum atendimento registrado. <a href="{{ url_for('atendimento.novo', aluno_id=aluno.id) }}">Registrar agora →</a>
+</div>
+{% endif %}
+
+<!-- Agendamentos -->
+<h3 style="color:var(--verde);margin-bottom:10px">📅 Agendamentos ({{ agendamentos|length }})</h3>
+{% if agendamentos %}
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Data</th><th>Horário</th><th>Tipo</th><th>Profissional</th><th>Status</th><th>Ações</th></tr></thead>
+    <tbody>
+      {% for ag in agendamentos %}
+      <tr>
+        <td>{{ ag.data }}</td>
+        <td>{{ ag.hora_inicio }} – {{ ag.hora_fim }}</td>
+        <td>{{ ag.tipo }}</td>
+        <td>{{ ag.profissional or '—' }}</td>
+        <td><span class="badge badge-{{ ag.status|lower }}">{{ ag.status }}</span></td>
+        <td><a href="{{ url_for('agenda.editar', ag_id=ag.id) }}" class="btn btn-sm btn-secondary">✏️</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div style="color:var(--texto-sub);font-size:13px">
+  Nenhum agendamento. <a href="{{ url_for('agenda.novo') }}">Agendar →</a>
+</div>
+{% endif %}
+{% endblock %}
