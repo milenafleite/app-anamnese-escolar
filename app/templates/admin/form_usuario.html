@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar' if usuario else 'Novo' }} Usuário{% endblock %}
+{% block page_title %}⚙️ {{ 'Editar Usuário' if usuario else 'Novo Usuário' }}{% endblock %}
+{% block content %}
+<div class="form-card">
+  <form method="POST">
+    <h2 style="color:var(--verde);margin-bottom:20px">
+      {{ 'Editar: ' + usuario.nome if usuario else 'Criar Novo Usuário' }}
+    </h2>
+
+    <div class="form-group">
+      <label>Nome completo *</label>
+      <input type="text" name="nome" required
+             value="{{ usuario.nome if usuario else '' }}">
+    </div>
+
+    {% if not usuario %}
+    <div class="form-group">
+      <label>E-mail *</label>
+      <input type="email" name="email" required placeholder="usuario@escola.com">
+    </div>
+    <div class="form-group">
+      <label>Senha inicial *</label>
+      <input type="password" name="senha" required minlength="6">
+    </div>
+    {% endif %}
+
+    <div class="form-group">
+      <label>Nível de acesso *</label>
+      <select name="papel" required>
+        {% for valor, label in papeis.items() %}
+          <option value="{{ valor }}"
+            {% if usuario and usuario.papel == valor %}selected{% endif %}>
+            {{ label }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    {% if usuario %}
+    <div class="form-group" style="display:flex;align-items:center;gap:10px">
+      <input type="checkbox" name="ativo" id="ativo" style="width:auto"
+             {% if usuario.ativo %}checked{% endif %}>
+      <label for="ativo" style="text-transform:none;font-size:13px;color:var(--texto)">
+        Usuário ativo
+      </label>
+    </div>
+
+    <hr style="border:none;border-top:1px solid var(--cinza-borda);margin:16px 0">
+    <p style="font-size:12px;color:var(--texto-sub);margin-bottom:10px">
+      Deixe em branco para não alterar a senha.
+    </p>
+    <div class="form-group">
+      <label>Nova senha</label>
+      <input type="password" name="nova_senha" minlength="6"
+             placeholder="Mínimo 6 caracteres">
+    </div>
+    {% endif %}
+
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button type="submit" class="btn btn-primary">💾 Salvar</button>
+      <a href="{{ url_for('admin.usuarios') }}" class="btn btn-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
