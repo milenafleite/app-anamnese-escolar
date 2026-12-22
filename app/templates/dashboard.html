@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Início — Raiz Colégio Curso{% endblock %}
+{% block page_title %}🏠 Início{% endblock %}
+
+{% block content %}
+<!-- Boas-vindas -->
+<div style="background:linear-gradient(120deg,var(--laranja) 0%,var(--laranja-esc) 100%);
+            border-radius:12px;padding:24px 28px;margin-bottom:24px;
+            display:flex;align-items:center;gap:20px;
+            box-shadow:0 4px 16px rgba(247,148,29,.3)">
+  <img src="{{ url_for('static', filename='img/logo.png') }}"
+       style="width:60px;height:60px;object-fit:contain;background:white;border-radius:10px;padding:4px">
+  <div>
+    <h2 style="color:white;font-size:20px;font-weight:800">
+      Olá, {{ current_user.nome.split()[0] }}! 👋
+    </h2>
+    <p style="color:rgba(255,255,255,.85);font-size:13px">
+      Bem-vindo ao sistema de gestão do Raiz Colégio Curso
+    </p>
+  </div>
+</div>
+
+<div class="cards-grid">
+  <div class="card-stat">
+    <div class="value">{{ total_alunos }}</div>
+    <div class="label">👤 Alunos cadastrados</div>
+  </div>
+  <div class="card-stat verde">
+    <div class="value">{{ total_turmas }}</div>
+    <div class="label">🏷️ Turmas disponíveis</div>
+  </div>
+  <div class="card-stat turquesa">
+    <div class="value">{{ agend_hoje|length }}</div>
+    <div class="label">📅 Agendamentos hoje</div>
+  </div>
+</div>
+
+{% if agend_hoje %}
+<div class="table-wrap" style="margin-bottom:24px">
+  <div class="section-header">
+    📅 Agenda de hoje
+    <a href="{{ url_for('agenda.index') }}">Ver agenda completa →</a>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Horário</th><th>Aluno</th><th>Tipo</th><th>Profissional</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for ag in agend_hoje %}
+      <tr>
+        <td><b>{{ ag.hora_inicio }}</b> – {{ ag.hora_fim }}</td>
+        <td><a href="{{ url_for('alunos.perfil', aluno_id=ag.aluno_id) }}">{{ ag.aluno.nome }}</a></td>
+        <td>{{ ag.tipo }}</td>
+        <td>{{ ag.profissional or '—' }}</td>
+        <td><span class="badge badge-{{ ag.status|lower }}">{{ ag.status }}</span></td>
+        <td><a href="{{ url_for('agenda.editar', ag_id=ag.id) }}" class="btn btn-sm btn-secondary">✏️</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+{% if ultimos_atend %}
+<div class="table-wrap">
+  <div class="section-header">📝 Últimos atendimentos registrados</div>
+  <table>
+    <thead>
+      <tr><th>Data</th><th>Aluno</th><th>Tipo</th><th>Profissional</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for at in ultimos_atend %}
+      <tr>
+        <td>{{ at.data_atendimento }}</td>
+        <td><a href="{{ url_for('alunos.perfil', aluno_id=at.aluno_id) }}">{{ at.aluno.nome }}</a></td>
+        <td>{{ at.tipo }}</td>
+        <td>{{ at.profissional or '—' }}</td>
+        <td><a href="{{ url_for('alunos.perfil', aluno_id=at.aluno_id) }}" class="btn btn-sm btn-secondary">Ver perfil</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div style="text-align:center;padding:48px;color:var(--texto-sub)">
+  <div style="font-size:3rem;margin-bottom:12px">🌱</div>
+  <p style="font-size:15px;font-weight:600;color:var(--laranja-esc)">Pronto para começar!</p>
+  <p style="margin-top:6px">
+    <a href="{{ url_for('alunos.lista') }}">Acesse a lista de alunos</a> para cadastrar e iniciar os atendimentos.
+  </p>
+</div>
+{% endif %}
+{% endblock %}
