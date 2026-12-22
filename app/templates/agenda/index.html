@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Agenda{% endblock %}
+{% block page_title %}📅 Agenda{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+    <a href="{{ url_for('agenda.index', semana=ant, prof_id=prof_filtro or '') }}" class="btn btn-secondary btn-sm">◀ Anterior</a>
+    <span style="font-weight:700;color:var(--verde);font-size:14px">
+      {{ semana_ini.strftime('%d/%m') }} – {{ (semana_ini + timedelta(days=5)).strftime('%d/%m/%Y') }}
+    </span>
+    <a href="{{ url_for('agenda.index', semana=prox, prof_id=prof_filtro or '') }}" class="btn btn-secondary btn-sm">Próxima ▶</a>
+    <a href="{{ url_for('agenda.index') }}" class="btn btn-primary btn-sm">Hoje</a>
+  </div>
+  <a href="{{ url_for('agenda.novo') }}" class="btn btn-primary">+ Novo Agendamento</a>
+</div>
+
+<!-- Filtro por profissional (só coordenação/admin) -->
+{% if current_user.is_coordenacao and profissionais %}
+<div style="background:white;border-radius:10px;padding:14px 18px;margin-bottom:16px;
+            box-shadow:var(--shadow);border-left:4px solid var(--verde)">
+  <div style="font-size:11px;font-weight:700;color:var(--texto-sub);text-transform:uppercase;
+              letter-spacing:.05em;margin-bottom:10px">👤 Filtrar por profissional</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <a href="{{ url_for('agenda.index', semana=semana_ini.isoformat()) }}"
+       class="btn btn-sm {{ 'btn-success' if not prof_filtro else 'btn-secondary' }}">
+      👥 Todos
+    </a>
+    {% for p in profissionais %}
+    <a href="{{ url_for('agenda.index', semana=semana_ini.isoformat(), prof_id=p.id) }}"
+       class="btn btn-sm {{ 'btn-primary' if prof_filtro == p.id else 'btn-secondary' }}"
+       style="{{ 'box-shadow:0 0 0 2px var(--laranja)' if prof_filtro == p.id else '' }}">
+      {{ p.nome.split()[0] }}
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<!-- Legenda -->
+<div style="display:flex;gap:12px;margin-bottom:12px;font-size:12px;flex-wrap:wrap;align-items:center">
+  <span class="badge badge-agendado">Agendado</span>
+  <span class="badge badge-realizado">Realizado</span>
+  <span class="badge badge-cancelado">Cancelado</span>
+  <span class="badge badge-falta">Falta</span>
+  <span style="color:var(--texto-sub)">· Clique num horário vazio para agendar</span>
+</div>
+
+<div class="agenda-wrap">
+  <table class="agenda-grade">
+    <thead>
+      <tr>
+        <th style="width:58px">Hora</th>
+        {% for dia in dias %}
+        <th class="{{ 'hoje' if dia.isoformat() == hoje }}">
+          {{ ['Seg','Ter','Qua','Qui','Sex','Sáb'][loop.index0] }}<br>
+          <span style="font-size:15px;font-weight:700">{{ dia.strftime('%d/%m') }}</span>
+        </th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for hora in horarios %}
+      <tr>
+        <td class="hora-label">{{ hora }}</td>
+        {% for dia in dias %}
+        {% set chave = (dia.isoformat(), hora) %}
+        {% set ags = grade.get(chave, []) %}
+        <td class="slot"
+            onclick="window.location='{{ url_for('agenda.novo', data=dia.isoformat(), hora=hora) }}'">
+          {% for ag in ags %}
+          {% set nao_realizado = ag.status == 'Nao Realizado' %}
+          <a href="{{ url_for('agenda.editar', ag_id=ag.id) }}"
+             onclick="event.stopPropagation()"
+             class="slot-card {{ ag.status|lower }}"
+             {% if nao_realizado %}
+             style="background:#FFCDD2;border-left:4px solid #C62828;color:#C62828"
+             {% endif %}
+             title="{{ ag.aluno.nome }} — {{ ag.tipo }}">
+            <b>{{ ag.aluno.nome[:14] }}{% if ag.aluno.nome|length > 14 %}...{% endif %}</b>
+            {% if nao_realizado %}
+            <br><span style="font-size:10px;font-weight:700">! Reagendar</span>
+            {% else %}
+              {% if not prof_filtro and ag.profissional %}
+              <br><span style="font-size:10px;opacity:.8">{{ ag.profissional.split()[0] }}</span>
+              {% endif %}
+            {% endif %}
+            <br><span style="font-size:10px">{{ ag.tipo[:12] }}{% if ag.tipo|length > 12 %}...{% endif %}</span>
+          </a>
+          {% endfor %}
+        </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Mantém o filtro de profissional ao navegar semanas
+</script>
+{% endblock %}
