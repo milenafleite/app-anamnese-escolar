@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar' if at else 'Novo' }} Atendimento{% endblock %}
+{% block page_title %}📝 Atendimento{% endblock %}
+{% block content %}
+<div class="form-card">
+  <form method="POST">
+    <h2 style="color:var(--verde);margin-bottom:20px">
+      {% if at %}Editar Atendimento{% else %}Novo Atendimento — {{ aluno.nome }}{% endif %}
+    </h2>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Data *</label>
+        <input type="date" name="data_atendimento" required
+               value="{{ at.data_atendimento if at else '' }}">
+      </div>
+      <div class="form-group">
+        <label>Tipo</label>
+        <select name="tipo">
+          {% for t in tipos %}
+            <option {% if at and at.tipo == t %}selected{% endif %}>{{ t }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Profissional</label>
+      <input type="text" name="profissional"
+             value="{{ at.profissional if at else current_user.nome }}">
+    </div>
+
+    <!-- Status realizado / não realizado -->
+    <div class="form-group">
+      <label>Status do atendimento</label>
+      <div style="display:flex;gap:12px;margin-top:6px">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;
+                      background:var(--verde-c);border:2px solid var(--verde);
+                      border-radius:8px;padding:10px 16px;font-weight:600;color:var(--verde)">
+          <input type="radio" name="realizado" value="1"
+                 {% if not at or at.realizado != False %}checked{% endif %}
+                 style="accent-color:var(--verde)">
+          ✅ Realizado
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;
+                      background:#FFF3F3;border:2px solid #E53935;
+                      border-radius:8px;padding:10px 16px;font-weight:600;color:#C62828"
+               id="label-nao-realizado">
+          <input type="radio" name="realizado" value="0"
+                 {% if at and at.realizado == False %}checked{% endif %}
+                 style="accent-color:#E53935">
+          ❌ Não Realizado
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Anotações</label>
+      <textarea name="anotacoes" rows="5"
+                placeholder="Descreva o atendimento…">{{ at.anotacoes if at else '' }}</textarea>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button type="submit" class="btn btn-primary">💾 Salvar</button>
+      <a href="{{ url_for('alunos.perfil', aluno_id=aluno.id) }}" class="btn btn-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

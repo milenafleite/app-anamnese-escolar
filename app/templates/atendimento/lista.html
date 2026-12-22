@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% block title %}Atendimentos{% endblock %}
+{% block page_title %}📝 Atendimentos{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>📝 Atendimentos</h1>
+</div>
+
+<!-- Filtros -->
+<div class="form-card" style="max-width:100%;margin-bottom:20px;padding:16px 20px">
+  <form method="GET" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
+    {% if current_user.is_coordenacao %}
+    <div class="form-group" style="margin:0;min-width:180px">
+      <label>Profissional</label>
+      <select name="prof_id" onchange="this.form.submit()">
+        <option value="">Todos</option>
+        {% for p in profissionais %}
+          <option value="{{ p.id }}" {% if prof_id == p.id %}selected{% endif %}>{{ p.nome }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    {% endif %}
+    <div class="form-group" style="margin:0;min-width:160px">
+      <label>Tipo</label>
+      <select name="tipo" onchange="this.form.submit()">
+        <option value="">Todos os tipos</option>
+        {% for t in tipos %}
+          <option {% if tipo == t %}selected{% endif %}>{{ t }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group" style="margin:0">
+      <label>Data início</label>
+      <input type="date" name="data_ini" value="{{ data_ini }}" style="width:150px">
+    </div>
+    <div class="form-group" style="margin:0">
+      <label>Data fim</label>
+      <input type="date" name="data_fim" value="{{ data_fim }}" style="width:150px">
+    </div>
+    <button type="submit" class="btn btn-primary" style="margin-bottom:0">🔍 Filtrar</button>
+    {% if prof_id or tipo or data_ini or data_fim %}
+      <a href="{{ url_for('atendimento.lista') }}" class="btn btn-secondary">✕ Limpar</a>
+    {% endif %}
+  </form>
+</div>
+
+<!-- Resumo -->
+<div class="cards-grid" style="margin-bottom:20px">
+  <div class="card-stat">
+    <div class="value">{{ atendimentos|length }}</div>
+    <div class="label">📝 Total de atendimentos</div>
+  </div>
+  <div class="card-stat verde">
+    <div class="value">{{ por_profissional|length }}</div>
+    <div class="label">👤 Profissionais</div>
+  </div>
+</div>
+
+{% if por_profissional %}
+  <!-- Abas por profissional -->
+  <div style="margin-bottom:0">
+    <!-- Navegação das abas -->
+    <div style="display:flex;gap:4px;flex-wrap:wrap;border-bottom:3px solid var(--laranja);margin-bottom:0">
+      <button onclick="mostrarAba('todos')" id="aba-btn-todos"
+        style="padding:10px 18px;border:none;cursor:pointer;font-size:13px;font-weight:700;
+               border-radius:8px 8px 0 0;background:var(--laranja);color:white">
+        👥 Todos ({{ atendimentos|length }})
+      </button>
+      {% for prof, ats in por_profissional.items() %}
+      <button onclick="mostrarAba('{{ loop.index }}')" id="aba-btn-{{ loop.index }}"
+        style="padding:10px 18px;border:none;cursor:pointer;font-size:13px;font-weight:600;
+               border-radius:8px 8px 0 0;background:var(--cinza-bg);color:var(--texto);
+               border:1.5px solid var(--cinza-borda);border-bottom:none">
+        👤 {{ prof }} ({{ ats|length }})
+      </button>
+      {% endfor %}
+    </div>
+
+    <!-- Aba Todos -->
+    <div id="aba-todos" class="aba-content">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Data</th><th>Aluno</th><th>Turma</th><th>Tipo</th><th>Profissional</th><th>Anotações</th><th>Ações</th></tr>
+          </thead>
+          <tbody>
+            {% for at in atendimentos %}
+            <tr>
+              <td>{{ at.data_atendimento }}</td>
+              <td><a href="{{ url_for('alunos.perfil', aluno_id=at.aluno_id) }}"><b>{{ at.aluno.nome }}</b></a></td>
+              <td>{{ at.aluno.turma.nome }}</td>
+              <td><span class="badge badge-agendado">{{ at.tipo }}</span></td>
+              <td>{{ at.profissional or '—' }}</td>
+              <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+                {{ at.anotacoes or '—' }}
+              </td>
+              <td style="display:flex;gap:4px;flex-wrap:wrap">
+                <a href="{{ url_for('atendimento.editar', at_id=at.id) }}" class="btn btn-sm btn-secondary">✏️</a>
+                <a href="{{ url_for('exportar.atendimento_pdf', at_id=at.id) }}" class="btn btn-sm btn-secondary" title="PDF">📄</a>
+                <a href="{{ url_for('exportar.atendimento_docx', at_id=at.id) }}" class="btn btn-sm btn-secondary" title="Word">📝</a>
+                <a href="{{ url_for('alunos.perfil', aluno_id=at.aluno_id) }}" class="btn btn-sm btn-secondary">👁</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Abas por profissional -->
+    {% for prof, ats in por_profissional.items() %}
+    <div id="aba-{{ loop.index }}" class="aba-content" style="display:none">
+      <div style="background:var(--laranja);color:white;padding:12px 20px;font-weight:700;font-size:14px;
+                  display:flex;justify-content:space-between;align-items:center">
+        <span>👤 {{ prof }}</span>
+        <span style="background:rgba(255,255,255,.2);padding:3px 12px;border-radius:20px;font-size:12px">
+          {{ ats|length }} atendimento{{ 's' if ats|length != 1 }}
+        </span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Data</th><th>Aluno</th><th>Turma</th><th>Tipo</th><th>Anotações</th><th>Ações</th></tr>
+          </thead>
+          <tbody>
+            {% for at in ats %}
+            <tr>
+              <td>{{ at.data_atendimento }}</td>
+              <td><a href="{{ url_for('alunos.perfil', aluno_id=at.aluno_id) }}"><b>{{ at.aluno.nome }}</b></a></td>
+              <td>{{ at.aluno.turma.nome }}</td>
+              <td><span class="badge badge-agendado">{{ at.tipo }}</span></td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+                {{ at.anotacoes or '—' }}
+              </td>
+              <td style="display:flex;gap:4px;flex-wrap:wrap">
+                <a href="{{ url_for('atendimento.editar', at_id=at.id) }}" class="btn btn-sm btn-secondary">✏️</a>
+                <a href="{{ url_for('exportar.atendimento_pdf', at_id=at.id) }}" class="btn btn-sm btn-secondary" title="PDF">📄</a>
+                <a href="{{ url_for('exportar.atendimento_docx', at_id=at.id) }}" class="btn btn-sm btn-secondary" title="Word">📝</a>
+                <a href="{{ url_for('alunos.perfil', aluno_id=at.aluno_id) }}" class="btn btn-sm btn-secondary">👁</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+{% else %}
+<div style="text-align:center;padding:48px;color:var(--texto-sub)">
+  <div style="font-size:3rem;margin-bottom:12px">📝</div>
+  <p style="font-size:15px;font-weight:600;color:var(--laranja-esc)">Nenhum atendimento encontrado</p>
+  <p style="margin-top:6px">
+    <a href="{{ url_for('alunos.lista') }}">Acesse a lista de alunos</a> para registrar atendimentos.
+  </p>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+function mostrarAba(id) {
+  // Esconde todas as abas
+  document.querySelectorAll('.aba-content').forEach(el => el.style.display = 'none');
+  // Remove destaque de todos os botões
+  document.querySelectorAll('[id^="aba-btn-"]').forEach(btn => {
+    btn.style.background = 'var(--cinza-bg)';
+    btn.style.color = 'var(--texto)';
+  });
+  // Mostra a aba selecionada
+  document.getElementById('aba-' + id).style.display = 'block';
+  // Destaca o botão ativo
+  const btn = document.getElementById('aba-btn-' + id);
+  btn.style.background = 'var(--laranja)';
+  btn.style.color = 'white';
+}
+</script>
+{% endblock %}
