@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Exportar Prontuário{% endblock %}
+{% block page_title %}📤 Exportar Prontuário{% endblock %}
+{% block content %}
+<div class="form-card" style="text-align:center;padding:40px">
+  <h2 style="color:var(--verde);margin-bottom:8px">📤 Exportar Prontuário</h2>
+  <p style="color:var(--texto-sub);margin-bottom:32px">
+    <b>{{ aluno.nome }}</b> — {{ aluno.turma.nome }}
+  </p>
+
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+    <a href="{{ url_for('exportar.pdf',  aluno_id=aluno.id) }}"
+       class="btn btn-primary" style="padding:14px 28px;font-size:14px">
+      📄 Exportar PDF
+    </a>
+    <a href="{{ url_for('exportar.docx', aluno_id=aluno.id) }}"
+       class="btn btn-success" style="padding:14px 28px;font-size:14px">
+      📝 Exportar Word (.docx)
+    </a>
+  </div>
+
+  <div style="margin-top:32px">
+    <a href="{{ url_for('alunos.perfil', aluno_id=aluno.id) }}"
+       class="btn btn-secondary">← Voltar ao perfil</a>
+  </div>
+</div>
+{% endblock %}
