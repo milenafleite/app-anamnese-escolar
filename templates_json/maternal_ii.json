@@ -1,0 +1,60 @@
+{
+  "turma": "Maternal II",
+  "secoes": [
+    {
+      "titulo": "Saúde e Desenvolvimento",
+      "perguntas": [
+        "Houve complicações na gestação ou no parto?",
+        "A criança possui alguma condição de saúde ou usa medicação contínua?",
+        "Audição e visão parecem normais?",
+        "Dorme bem?",
+        "Anda com segurança?"
+      ]
+    },
+    {
+      "titulo": "Autonomia e Vida Prática",
+      "perguntas": [
+        "Alimenta-se com ajuda ou sozinha?",
+        "Está em processo de desfralde?",
+        "Manipula objetos pequenos (encaixe, blocos)?"
+      ]
+    },
+    {
+      "titulo": "Linguagem e Comunicação",
+      "perguntas": [
+        "Fala palavras ou pequenas frases?",
+        "Compreende comandos simples?",
+        "Aponta ou gesticula para se comunicar?",
+        "Responde ao próprio nome?"
+      ]
+    },
+    {
+      "titulo": "Socioafetivo e Comportamento",
+      "perguntas": [
+        "Como reage à separação dos responsáveis?",
+        "Interage com outras crianças?",
+        "Como reage quando contrariado(a)?",
+        "Procura o adulto quando precisa?",
+        "Brinca de faz de conta?"
+      ]
+    },
+    {
+      "titulo": "Atenção e Aprendizagem",
+      "perguntas": [
+        "Consegue manter atenção em uma atividade por alguns minutos?",
+        "Imita ações do adulto?",
+        "Segue rotinas simples da sala?"
+      ]
+    },
+    {
+      "titulo": "Adaptação Escolar e Expectativas",
+      "perguntas": [
+        "Adaptou-se à rotina escolar?",
+        "Participa das atividades propostas?",
+        "Há comportamentos que preocupam a família ou a escola?",
+        "Existe alguma preocupação com o desenvolvimento?",
+        "O que a família espera da escola neste momento?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "turma": "9º Ano",
+  "secoes": [
+    {
+      "titulo": "Saúde e Desenvolvimento",
+      "perguntas": [
+        "Há histórico de dificuldades de aprendizagem ou desenvolvimento?",
+        "Possui alguma condição de saúde ou usa medicação contínua?",
+        "Audição e visão estão avaliadas?",
+        "Sono e rotina de estudos são regulares?"
+      ]
+    },
+    {
+      "titulo": "Habilidades Acadêmicas",
+      "perguntas": [
+        "Lê e interpreta textos complexos com posicionamento crítico?",
+        "Produz textos argumentativos com coesão, coerência e revisão?",
+        "Resolve problemas matemáticos com raciocínio lógico e etapas formais?",
+        "Planeja estudos, organiza prazos e cumpre responsabilidades?"
+      ]
+    },
+    {
+      "titulo": "Linguagem e Comunicação",
+      "perguntas": [
+        "Compreende instruções e explicações abstratas?",
+        "Argumenta, defende pontos de vista e fundamenta ideias?",
+        "Consegue sintetizar e relacionar informações de diferentes fontes?",
+        "Expressa ideias com clareza oralmente e por escrito?"
+      ]
+    },
+    {
+      "titulo": "Atenção e Estratégias de Estudo",
+      "perguntas": [
+        "Mantém atenção e disciplina em tarefas prolongadas?",
+        "Utiliza estratégias de estudo (planejamento, revisão, autoavaliação)?",
+        "Demonstra persistência diante de desafios acadêmicos?",
+        "Há áreas específicas de maior dificuldade percebidas pela família?"
+      ]
+    },
+    {
+      "titulo": "Socioafetivo e Comportamento",
+      "perguntas": [
+        "Interage de forma respeitosa e cooperativa com colegas e professores?",
+        "Cumpre regras, combinados e prazos?",
+        "Como reage a avaliações, críticas e frustrações?",
+        "Demonstra responsabilidade pelos próprios estudos?"
+      ]
+    },
+    {
+      "titulo": "Participação e Expectativas",
+      "perguntas": [
+        "Participa das atividades e projetos escolares?",
+        "Cumpre tarefas e avaliações com regularidade?",
+        "Há comportamentos que preocupam escola ou família?",
+        "Há preocupação com desempenho acadêmico ou comportamento?",
+        "Como a família acompanha os estudos?",
+        "O que esperam para a transição ao Ensino Médio?"
+      ]
+    }
+  ]
+}

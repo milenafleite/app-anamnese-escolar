@@ -1,0 +1,60 @@
+{
+  "turma": "Pré II",
+  "secoes": [
+    {
+      "titulo": "Saúde e Desenvolvimento",
+      "perguntas": [
+        "Há histórico de complicações na gestação, parto ou desenvolvimento?",
+        "Possui alguma condição de saúde ou faz uso de medicação contínua?",
+        "Audição e visão estão avaliadas?",
+        "Sono e rotina diária são regulares?",
+        "Segura lápis com funcionalidade para desenhar e pintar?"
+      ]
+    },
+    {
+      "titulo": "Autonomia e Vida Prática",
+      "perguntas": [
+        "Recorta com tesoura e manipula pequenos objetos com coordenação?",
+        "Alimenta-se e cuida da higiene com autonomia?",
+        "Controle de esfíncteres já estabelecido?"
+      ]
+    },
+    {
+      "titulo": "Linguagem e Comunicação",
+      "perguntas": [
+        "Fala com clareza e organiza frases completas?",
+        "Consegue relatar fatos ou contar pequenas histórias?",
+        "Compreende instruções com mais de uma etapa?",
+        "Reconhece e nomeia letras do próprio nome?"
+      ]
+    },
+    {
+      "titulo": "Socioafetivo e Comportamento",
+      "perguntas": [
+        "Interage bem em grupo e mantém amizades?",
+        "Respeita regras e combinados simples?",
+        "Tolera frustrações com mediação do adulto?",
+        "Demonstra iniciativa e confiança nas atividades?"
+      ]
+    },
+    {
+      "titulo": "Atenção e Aprendizagem",
+      "perguntas": [
+        "Reconhece cores, formas, números e quantidades simples?",
+        "Demonstra interesse por letras, escrita e leitura de histórias?",
+        "Mantém atenção em atividade dirigida por mais tempo?",
+        "Consegue concluir tarefas iniciadas?"
+      ]
+    },
+    {
+      "titulo": "Adaptação Escolar e Expectativas",
+      "perguntas": [
+        "Participa das atividades coletivas com engajamento?",
+        "Segue a rotina da sala com autonomia?",
+        "Há comportamentos que preocupam a escola ou a família?",
+        "Existe alguma preocupação com a aprendizagem ou comportamento?",
+        "O que a família espera para o desenvolvimento neste ano?"
+      ]
+    }
+  ]
+}

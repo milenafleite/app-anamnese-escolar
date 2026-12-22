@@ -1,0 +1,61 @@
+{
+  "turma": "1º Ano",
+  "secoes": [
+    {
+      "titulo": "Saúde e Desenvolvimento",
+      "perguntas": [
+        "Há histórico de dificuldades no desenvolvimento?",
+        "Possui alguma condição de saúde ou usa medicação contínua?",
+        "Audição e visão estão avaliadas?",
+        "Sono e rotina diária são regulares?"
+      ]
+    },
+    {
+      "titulo": "Autonomia e Coordenação",
+      "perguntas": [
+        "Escreve e desenha com coordenação adequada para a idade?",
+        "Recorta, cola e organiza materiais com autonomia?",
+        "Cuida da higiene e dos pertences sem ajuda frequente?",
+        "Permanece sentado e atento pelo tempo da atividade?"
+      ]
+    },
+    {
+      "titulo": "Linguagem e Comunicação",
+      "perguntas": [
+        "Compreende instruções orais e as executa corretamente?",
+        "Consegue relatar fatos com começo, meio e fim?"
+      ]
+    },
+    {
+      "titulo": "Leitura, Escrita e Matemática",
+      "perguntas": [
+        "Reconhece letras e escreve o próprio nome?",
+        "Demonstra interesse por leitura e escrita?",
+        "Reconhece letras e sons iniciais das palavras?",
+        "Identifica números e realiza contagem simples?",
+        "Consegue comparar quantidades (mais/menos)?"
+      ]
+    },
+    {
+      "titulo": "Socioafetivo e Comportamento",
+      "perguntas": [
+        "Inicia e conclui atividades propostas?",
+        "Interage bem com colegas e adultos?",
+        "Respeita regras e combinados da sala?",
+        "Como reage diante de dificuldades ou erros?",
+        "Pede ajuda quando precisa?"
+      ]
+    },
+    {
+      "titulo": "Participação e Expectativas",
+      "perguntas": [
+        "Participa das atividades coletivas?",
+        "Demonstra motivação para aprender?",
+        "Há comportamentos que preocupam escola ou família?",
+        "Há preocupação com aprendizagem ou comportamento?",
+        "Como a família acompanha as tarefas escolares?",
+        "O que esperam do desenvolvimento neste ano?"
+      ]
+    }
+  ]
+}

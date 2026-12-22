@@ -1,0 +1,61 @@
+{
+  "turma": "6º Ano",
+  "secoes": [
+    {
+      "titulo": "Saúde e Desenvolvimento",
+      "perguntas": [
+        "Há histórico de dificuldades de aprendizagem ou desenvolvimento?",
+        "Possui alguma condição de saúde ou usa medicação contínua?",
+        "Audição e visão estão avaliadas?",
+        "Sono e rotina de estudos são regulares?"
+      ]
+    },
+    {
+      "titulo": "Habilidades Acadêmicas",
+      "perguntas": [
+        "Lê textos mais longos com compreensão e identifica ideias principais?",
+        "Produz textos organizados e coerentes, com revisão básica?",
+        "Resolve problemas matemáticos com operações e interpreta enunciados?",
+        "Organiza materiais, agenda e prazos com autonomia?"
+      ]
+    },
+    {
+      "titulo": "Linguagem e Comunicação",
+      "perguntas": [
+        "Compreende instruções orais e escritas de várias etapas?",
+        "Expõe ideias com clareza e participa de discussões?",
+        "Consegue resumir, interpretar e relacionar informações de textos?",
+        "Utiliza vocabulário adequado ao contexto escolar?"
+      ]
+    },
+    {
+      "titulo": "Atenção e Estratégias de Estudo",
+      "perguntas": [
+        "Mantém atenção em explicações e tarefas mais longas?",
+        "Planeja estudos (anotações, revisão, tarefas por etapa)?",
+        "Demonstra persistência diante de dificuldades?",
+        "Há áreas específicas de maior dificuldade percebidas pela família?"
+      ]
+    },
+    {
+      "titulo": "Socioafetivo e Comportamento",
+      "perguntas": [
+        "Interage de forma respeitosa e cooperativa com colegas e professores?",
+        "Cumpre regras, combinados e prazos?",
+        "Como reage a avaliações, erros e frustrações?",
+        "Demonstra responsabilidade pelos próprios estudos?",
+        "Adaptou-se à dinâmica de múltiplos professores e disciplinas?"
+      ]
+    },
+    {
+      "titulo": "Participação e Expectativas",
+      "perguntas": [
+        "Participa das atividades e projetos?",
+        "Há comportamentos que preocupam escola ou família?",
+        "Há preocupação com desempenho acadêmico ou comportamento?",
+        "Como a família acompanha os estudos?",
+        "O que esperam do desenvolvimento neste ano?"
+      ]
+    }
+  ]
+}

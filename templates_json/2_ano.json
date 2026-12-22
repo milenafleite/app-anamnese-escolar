@@ -1,0 +1,61 @@
+{
+  "turma": "2º Ano",
+  "secoes": [
+    {
+      "titulo": "Saúde e Desenvolvimento",
+      "perguntas": [
+        "Há histórico de dificuldades no desenvolvimento ou aprendizagem?",
+        "Possui alguma condição de saúde ou usa medicação contínua?",
+        "Audição e visão estão avaliadas?",
+        "Sono e rotina diária são regulares?"
+      ]
+    },
+    {
+      "titulo": "Habilidades Acadêmicas",
+      "perguntas": [
+        "Lê palavras e frases com compreensão básica?",
+        "Escreve frases simples de forma legível?",
+        "Resolve adições e subtrações simples?",
+        "Organiza materiais e conclui tarefas com autonomia?"
+      ]
+    },
+    {
+      "titulo": "Linguagem e Comunicação",
+      "perguntas": [
+        "Compreende instruções escritas simples?",
+        "Consegue relatar experiências com sequência lógica?",
+        "Faz perguntas e participa das atividades orais?",
+        "Demonstra vocabulário adequado para a idade?"
+      ]
+    },
+    {
+      "titulo": "Atenção e Autonomia",
+      "perguntas": [
+        "Mantém atenção durante explicações e atividades?",
+        "Consegue seguir etapas para resolver uma tarefa?",
+        "Demonstra persistência diante de dificuldades?",
+        "Apresenta alguma dificuldade específica percebida pela família?"
+      ]
+    },
+    {
+      "titulo": "Socioafetivo e Comportamento",
+      "perguntas": [
+        "Interage adequadamente com colegas?",
+        "Respeita regras e combinados da sala?",
+        "Como reage a erros ou frustrações?",
+        "Demonstra confiança para aprender?"
+      ]
+    },
+    {
+      "titulo": "Participação e Expectativas",
+      "perguntas": [
+        "Participa das atividades coletivas?",
+        "Cumpre tarefas de casa com apoio familiar?",
+        "Há comportamentos que preocupam escola ou família?",
+        "Há preocupação com leitura, escrita ou matemática?",
+        "Como a família acompanha a vida escolar?",
+        "O que esperam do desenvolvimento neste ano?"
+      ]
+    }
+  ]
+}

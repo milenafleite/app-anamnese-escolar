@@ -1,0 +1,60 @@
+{
+  "turma": "Pré I",
+  "secoes": [
+    {
+      "titulo": "Saúde e Desenvolvimento",
+      "perguntas": [
+        "Houve complicações na gestação ou no parto?",
+        "Possui alguma condição de saúde ou usa medicação contínua?",
+        "Audição e visão estão avaliadas?",
+        "Dorme bem e tem rotina regular?",
+        "Corre, pula e sobe escadas com segurança?"
+      ]
+    },
+    {
+      "titulo": "Autonomia e Vida Prática",
+      "perguntas": [
+        "Usa lápis, massinha ou tesoura sem muita dificuldade?",
+        "Alimenta-se e cuida da higiene com pouca ajuda?",
+        "Está com controle de esfíncteres?"
+      ]
+    },
+    {
+      "titulo": "Linguagem e Comunicação",
+      "perguntas": [
+        "Fala frases completas e compreensíveis?",
+        "Consegue contar algo que aconteceu?",
+        "Compreende instruções com 2 etapas (ex: pegue o lápis e sente)?",
+        "Faz perguntas e participa de conversas simples?"
+      ]
+    },
+    {
+      "titulo": "Socioafetivo e Comportamento",
+      "perguntas": [
+        "Interage e brinca com outras crianças?",
+        "Compartilha e espera sua vez?",
+        "Como reage quando contrariado(a)?",
+        "Procura ajuda do adulto quando necessário?",
+        "Brinca de faz de conta com enredo simples?"
+      ]
+    },
+    {
+      "titulo": "Atenção e Aprendizagem",
+      "perguntas": [
+        "Mantém atenção em atividade dirigida por alguns minutos?",
+        "Reconhece cores e algumas formas?",
+        "Demonstra interesse por histórias, músicas e atividades de sala?"
+      ]
+    },
+    {
+      "titulo": "Adaptação Escolar e Expectativas",
+      "perguntas": [
+        "Adaptou-se à rotina escolar?",
+        "Participa das atividades coletivas?",
+        "Segue combinados simples?",
+        "Há alguma preocupação com o desenvolvimento ou comportamento?",
+        "O que a família espera da escola neste ano?"
+      ]
+    }
+  ]
+}
